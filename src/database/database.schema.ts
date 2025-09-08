@@ -85,6 +85,18 @@ export const AccountsTable = pgTable('accounts', {
   ...timestamps,
 });
 
+export const SessionsTable = pgTable('sessions', {
+  id: text('id').primaryKey(),
+  expiresAt: timestamp('expires_at').notNull(),
+  token: text('token').notNull().unique(),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  userId: text('user_id')
+    .notNull()
+    .references(() => UsersTable.id, { onDelete: 'cascade' }),
+  ...timestamps,
+});
+
 export type TaskSelect = typeof TasksTable.$inferSelect;
 export type TaskInsert = typeof TasksTable.$inferInsert;
 export type TaskUpdate = Partial<TaskInsert>;

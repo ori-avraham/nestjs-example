@@ -42,7 +42,7 @@ export class TasksController {
   })
   @ApiBadRequestResponse({ description: 'Invalid task data.' })
   create(@Body() createTaskDto: CreateTaskDto): Promise<Task> {
-    console.log(createTaskDto)
+    console.log(createTaskDto);
     return this.tasksService.create(createTaskDto);
   }
 

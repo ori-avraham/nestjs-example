@@ -2,10 +2,8 @@ import { IsUUID, IsString, IsEnum, IsDate, IsOptional } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
-  Label,
   LabelEnum,
   PriorityEnum,
-  Status,
   StatusEnum,
 } from '@/database/database.schema';
 
